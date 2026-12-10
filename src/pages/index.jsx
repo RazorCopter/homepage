@@ -4,6 +4,8 @@ import ErrorBoundary from "components/errorboundry";
 import QuickLaunch from "components/quicklaunch";
 import ServicesGroup from "components/services/group";
 import Tab, { slugifyAndEncode } from "components/tab";
+import Link from "next/link";
+import { MdSettings } from "react-icons/md";
 import Revalidate from "components/toggles/revalidate";
 import Widget from "components/widgets/widget";
 import { useTranslation } from "next-i18next/pages";
@@ -465,6 +467,14 @@ function Home({ initialSettings }) {
         <div id="footer" className="flex flex-col mt-auto p-8 w-full">
           <div id="style" className="flex w-full justify-end">
             {!settings?.color && <ColorToggle />}
+            <Link
+              href="/admin"
+              title="Admin Panel"
+              aria-label="Admin Panel"
+              className="rounded-full flex items-center justify-center w-8 h-8 text-theme-800 dark:text-theme-200 hover:bg-theme-200/50 dark:hover:bg-theme-800/50 transition"
+            >
+              <MdSettings className="w-5 h-5" />
+            </Link>
             <Revalidate />
             <SignOut />
             {!settings.theme && <ThemeToggle />}
